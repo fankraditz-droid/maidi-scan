@@ -4,127 +4,254 @@
 
 <head>
 
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>MAIDI Scan</title>
+<title>MAIDI Scan</title>
 
-  <style>
+<style>
 
-    body {
+body {
 
-      font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif;
 
-      background: #f3f5f9;
+  background: #f1f5f9;
 
-      margin: 0;
+  margin: 0;
 
-      padding: 24px;
+  padding: 20px;
 
-      color: #202938;
+  color: #1e293b;
 
-    }
+}
 
-    .container {
+.container {
 
-      max-width: 600px;
+  max-width: 600px;
 
-      margin: 30px auto;
+  margin: auto;
 
-      background: white;
+  background: white;
 
-      padding: 24px;
+  padding: 22px;
 
-      border-radius: 16px;
+  border-radius: 14px;
 
-      box-shadow: 0 4px 18px #00000012;
+}
 
-    }
+h1 { color: #2563eb; text-align: center; }
 
-    h1 { color: #2457c5; margin-bottom: 5px; }
+input, select, button {
 
-    p { color: #667085; }
+  width: 100%;
 
-    label { display: block; margin-top: 16px; font-weight: bold; }
+  box-sizing: border-box;
 
-    input, select {
+  padding: 12px;
 
-      width: 100%;
+  margin: 7px 0 14px;
 
-      box-sizing: border-box;
+  border-radius: 8px;
 
-      padding: 12px;
+  border: 1px solid #cbd5e1;
 
-      margin-top: 7px;
+  font-size: 16px;
 
-      border: 1px solid #ccd2dc;
+}
 
-      border-radius: 8px;
+button {
 
-      font-size: 16px;
+  background: #2563eb;
 
-    }
+  color: white;
 
-    button {
+  border: none;
 
-      width: 100%;
+  font-weight: bold;
 
-      padding: 13px;
+}
 
-      margin-top: 20px;
+.question {
 
-      background: #2457c5;
+  display: flex;
 
-      color: white;
+  align-items: center;
 
-      border: 0;
+  gap: 10px;
 
-      border-radius: 9px;
+  margin: 10px 0;
 
-      font-size: 16px;
+}
 
-      font-weight: bold;
+.question strong { width: 65px; }
 
-    }
+.question select { margin: 0; }
 
-  </style>
+.hidden { display: none; }
+
+.note { color: #64748b; font-size: 13px; }
+
+</style>
 
 </head>
 
 <body>
 
-  <main class="container">
+<div class="container">
 
-    <h1>MAIDI Scan</h1>
+<h1>MAIDI Scan</h1>
 
-    <p>Smart Exam Scanner untuk Guru</p>
+<p style="text-align:center">Smart Exam Scanner untuk Guru</p>
 
-    <h3>Pengaturan Ujian</h3>
+<section id="setup">
 
-    <label>Nama Ujian</label>
+<h3>Pengaturan Ujian</h3>
 
-    <input type="text" placeholder="Contoh: Ujian Bahasa Arab">
+<label>Nama Ujian</label>
 
-    <label>Mata Pelajaran</label>
+<input id="exam" placeholder="Contoh: Ujian Bahasa Arab">
 
-    <input type="text" placeholder="Masukkan mata pelajaran">
+<label>Mata Pelajaran</label>
 
-    <label>Jumlah Soal</label>
+<input id="subject" placeholder="Contoh: Bahasa Arab">
 
-    <input type="number" id="jumlah" min="1" placeholder="Contoh: 20">
+<label>Jumlah Soal</label>
 
-    <label>Nilai Maksimal</label>
-    
-    <input type="number" id="maksimal" min="1" value="100">
-    
-    <button onclick="alert('Pengaturan MAIDI Scan berhasil dibuka!')">
-      
-      Mulai Pengaturan Kunci Jawaban
-    </button>
-    
-  </main>
-  
+<input id="total" type="number" min="1" max="100" value="15">
+
+<label>Nilai Maksimal</label>
+
+<input id="maximum" type="number" min="1" value="100">
+
+<button onclick="openKeys()">Mulai Pengaturan Kunci Jawaban</button>
+
+</section>
+
+<section id="keys" class="hidden">
+
+<h3>Masukkan Kunci Jawaban</h3>
+
+<p class="note">Pilih jawaban yang benar untuk setiap nomor.</p>
+
+<div id="questions"></div>
+
+<button onclick="saveKeys()">Simpan Kunci Jawaban</button>
+
+</section>
+
+<section id="result" class="hidden">
+
+<h3>Kunci Jawaban Berhasil Disimpan!</h3>
+
+<p id="summary"></p>
+
+<button onclick="editKeys()">Ubah Kunci Jawaban</button>
+
+</section>
+
+</div>
+
+<script>
+
+let answerKey = [];
+
+function openKeys() {
+
+  const total = Number(document.getElementById("total").value);
+
+  if (!total || total < 1 || total > 100) {
+
+    alert("Jumlah soal harus antara 1 sampai 100.");
+
+    return;
+
+  }
+
+  const questions = document.getElementById("questions");
+
+  questions.innerHTML = "";
+
+  for (let i = 1; i <= total; i++) {
+
+    questions.innerHTML += `
+
+      <div class="question">
+
+        <strong>Nomor ${i}</strong>
+
+        <select id="answer${i}">
+
+          <option value="">Pilih jawaban</option>
+
+          <option value="A">A</option>
+
+          <option value="B">B</option>
+
+          <option value="C">C</option>
+
+          <option value="D">D</option>
+
+        </select>
+
+      </div>`;
+
+  }
+
+  document.getElementById("setup").classList.add("hidden");
+
+  document.getElementById("keys").classList.remove("hidden");
+
+}
+
+function saveKeys() {
+
+  const total = Number(document.getElementById("total").value);
+
+  answerKey = [];
+
+  for (let i = 1; i <= total; i++) {
+
+    const answer = document.getElementById("answer" + i).value;
+
+    if (!answer) {
+
+      alert("Kunci jawaban nomor " + i + " belum diisi.");
+
+      return;
+
+    }
+
+    answerKey.push(answer);
+
+  }
+
+  document.getElementById("keys").classList.add("hidden");
+
+  document.getElementById("result").classList.remove("hidden");
+
+  document.getElementById("summary").textContent =
+
+    document.getElementById("exam").value + " – " +
+
+    document.getElementById("subject").value +
+
+    " – " + total + " soal – Nilai maksimal " +
+
+    document.getElementById("maximum").value;
+
+}
+
+function editKeys() {
+
+  document.getElementById("result").classList.add("hidden");
+
+  document.getElementById("keys").classList.remove("hidden");
+
+}
+
+</script>
+
 </body>
-  
+
 </html>
