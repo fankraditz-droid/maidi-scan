@@ -1,161 +1,82 @@
 <!DOCTYPE html>
-
 <html lang="id">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>MAIDI Scan</title>
-
 <style>
-
 body {
-
   font-family: Arial, sans-serif;
-
   background: #f1f5f9;
-
   margin: 0;
-
   padding: 20px;
-
   color: #1e293b;
-
 }
-
 .container {
-
   max-width: 600px;
-
   margin: auto;
-
   background: white;
-
   padding: 22px;
-
   border-radius: 14px;
-
 }
-
 h1 { color: #2563eb; text-align: center; }
-
 input, select, button {
-
   width: 100%;
-
   box-sizing: border-box;
-
   padding: 12px;
-
   margin: 7px 0 14px;
-
   border-radius: 8px;
-
   border: 1px solid #cbd5e1;
-
   font-size: 16px;
-
 }
-
 button {
-
   background: #2563eb;
-
   color: white;
-
   border: none;
-
   font-weight: bold;
-
 }
-
 .question {
-
   display: flex;
-
   align-items: center;
-
   gap: 10px;
-
   margin: 10px 0;
-
 }
-
 .question strong { width: 65px; }
-
 .question select { margin: 0; }
-
 .hidden { display: none; }
-
 .note { color: #64748b; font-size: 13px; }
-
 </style>
-
 </head>
-
 <body>
-
 <div class="container">
-
 <h1>MAIDI Scan</h1>
-
 <p style="text-align:center">Smart Exam Scanner untuk Guru</p>
-
 <section id="setup">
-
 <h3>Pengaturan Ujian</h3>
-
 <label>Nama Ujian</label>
-
 <input id="exam" placeholder="Contoh: Ujian Bahasa Arab">
-
 <label>Mata Pelajaran</label>
-
 <input id="subject" placeholder="Contoh: Bahasa Arab">
-
 <label>Jumlah Soal</label>
-
 <input id="total" type="number" min="1" max="100" value="15">
-
 <label>Nilai Maksimal</label>
-
 <input id="maximum" type="number" min="1" value="100">
-
 <button onclick="openKeys()">Mulai Pengaturan Kunci Jawaban</button>
-
 </section>
-
 <section id="keys" class="hidden">
-
 <h3>Masukkan Kunci Jawaban</h3>
-
 <p class="note">Pilih jawaban yang benar untuk setiap nomor.</p>
-
 <div id="questions"></div>
-
 <button onclick="saveKeys()">Simpan Kunci Jawaban</button>
-
 </section>
-
 <section id="result" class="hidden">
-
 <h3>Kunci Jawaban Berhasil Disimpan!</h3>
-
 <p id="summary"></p>
-
 <button onclick="editKeys()">Ubah Kunci Jawaban</button>
-
 </section>
-
 </div>
-
 <script>
-
 let answerKey = [];
-
 function openKeys() {
 
   const total = Number(document.getElementById("total").value);
