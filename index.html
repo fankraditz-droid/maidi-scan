@@ -172,7 +172,110 @@ function editKeys() {
 }
 
 </script>
+<!-- FITUR KAMERA SCAN GURU -->
+<style>
+  #scan-camera {
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+  }
 
+  #scan-camera video,
+  #scan-camera canvas {
+    width: 100%;
+    border-radius: 10px;
+    background: #222;
+    margin-top: 10px;
+  }
+
+  #scan-camera button {
+    padding: 12px;
+    margin: 5px 3px;
+    border: 0;
+    border-radius: 8px;
+    background: #1769aa;
+    color: white;
+    font-size: 15px;
+  }
+
+  #scan-camera p {
+    font-size: 14px;
+  }
+</style>
+
+<section id="scan-camera">
+  <h2>📷 SCAN GURU</h2>
+  <p>Arahkan kamera ke lembar jawaban siswa.</p>
+
+  <video id="scanVideo" autoplay playsinline></video>
+
+  <div>
+    <button id="startCamera">Buka Kamera</button>
+    <button id="takePhoto">Ambil Foto</button>
+    <button id="stopCamera">Matikan Kamera</button>
+  </div>
+
+  <p id="cameraStatus">Kamera belum dibuka.</p>
+
+  <canvas id="scanCanvas" hidden></canvas>
+  <img id="scanPhoto" style="width:100%;margin-top:10px;border-radius:10px;display:none;">
+</section>
+
+<script>
+(() => {
+  const video = document.getElementById("scanVideo");
+  const canvas = document.getElementById("scanCanvas");
+  const photo = document.getElementById("scanPhoto");
+  const status = document.getElementById("cameraStatus");
+
+  let cameraStream = null;
+
+  document.getElementById("startCamera").onclick = async () => {
+    try {
+      cameraStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" } },
+        audio: false
+      });
+
+      video.srcObject = cameraStream;
+      status.textContent = "Kamera berhasil dibuka.";
+    } catch (error) {
+      status.textContent =
+        "Kamera tidak bisa dibuka. Periksa izin kamera dan koneksi HTTPS.";
+    }
+  };
+
+  document.getElementById("takePhoto").onclick = () => {
+    if (!cameraStream) {
+      status.textContent = "Buka kamera terlebih dahulu.";
+      return;
+    }
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    canvas.getContext("2d").drawImage(
+      video, 0, 0, canvas.width, canvas.height
+    );
+
+    photo.src = canvas.toDataURL("image/png");
+    photo.style.display = "block";
+    status.textContent = "Foto lembar jawaban berhasil diambil.";
+  };
+
+  document.getElementById("stopCamera").onclick = () => {
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(track => track.stop());
+      cameraStream = null;
+      video.srcObject = null;
+      status.textContent = "Kamera dimatikan.";
+    }
+  };
+})();
+</script>
+<!-- AKHIR FITUR KAMERA -->
 </body>
 
 </html>
