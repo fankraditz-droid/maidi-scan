@@ -214,7 +214,13 @@ function editKeys() {
   <div>
     <button id="startCamera">Buka Kamera</button>
     <button id="takePhoto">Ambil Foto</button>
+    <button id="deletePhoto" style="background:#dc3545;">Hapus Foto</button>
     <button id="stopCamera">Matikan Kamera</button>
+    document.getElementById("deletePhoto").onclick = () => {
+  photo.src = "";
+  photo.style.display = "none";
+  status.textContent = "Foto berhasil dihapus.";
+};
   </div>
 
   <p id="cameraStatus">Kamera belum dibuka.</p>
