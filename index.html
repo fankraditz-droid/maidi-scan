@@ -216,10 +216,6 @@ function editKeys() {
     <button id="takePhoto">Ambil Foto</button>
     <button id="deletePhoto" style="background:#dc3545;">Hapus Foto</button>
     <button id="stopCamera">Matikan Kamera</button>
-    document.getElementById("deletePhoto").onclick = () => {
-  photo.src = "";
-  photo.style.display = "none";
-  status.textContent = "Foto berhasil dihapus.";
 };
   </div>
 
@@ -282,6 +278,33 @@ function editKeys() {
 })();
 </script>
 <!-- AKHIR FITUR KAMERA -->
-</body>
+  <!-- FITUR PEMBACAAN FOTO SCAN GURU -->
+<section id="fitur-pembaca" style="padding:16px; margin:16px 0; border:1px solid #ccc; border-radius:12px;">
+  <h3>PEMBACA JAWABAN SCAN GURU</h3>
+  <p>Foto soal yang diambil akan disiapkan untuk proses pembacaan jawaban.</p>
 
+  <button type="button" id="baca-jawaban"
+    style="padding:12px; border:0; border-radius:8px; background:#2563eb; color:white;">
+    Mulai Baca Jawaban
+  </button>
+
+  <p id="status-pembaca">Menunggu foto soal...</p>
+  <div id="hasil-pembacaan"></div>
+</section>
+
+<script>
+document.getElementById("baca-jawaban").addEventListener("click", function () {
+  const foto = document.getElementById("preview-foto");
+  const status = document.getElementById("status-pembaca");
+
+  if (!foto || !foto.src || foto.style.display === "none") {
+    status.textContent = "Silakan ambil foto soal terlebih dahulu.";
+    return;
+  }
+
+  status.textContent = "Foto terdeteksi. Siap untuk tahap analisis jawaban.";
+});
+</script>
+<!-- AKHIR FITUR PEMBACAAN FOTO -->
+</body>
 </html>
