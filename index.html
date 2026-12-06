@@ -2,309 +2,419 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAIDI Scan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>MAIDI CHECK</title>
+
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  margin: 0;
-  padding: 20px;
-  color: #1e293b;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#172033;
 }
-.container {
-  max-width: 600px;
-  margin: auto;
-  background: white;
-  padding: 22px;
-  border-radius: 14px;
+header{
+ background:#172554;
+ color:white;
+ text-align:center;
+ padding:25px 12px;
 }
-h1 { color: #2563eb; text-align: center; }
-input, select, button {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin: 7px 0 14px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  font-size: 16px;
+header h1{margin:0;font-size:28px;letter-spacing:1px}
+header p{font-size:11px;letter-spacing:2px;color:#cbd5e1}
+.logo{font-size:32px;margin-bottom:5px}
+.container{max-width:650px;margin:18px auto;padding:0 12px 35px}
+.card{
+ background:white;
+ border-radius:15px;
+ padding:18px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #0000000b;
 }
-button {
-  background: #2563eb;
-  color: white;
-  border: none;
-  font-weight: bold;
+h2{font-size:19px;margin:0 0 15px}
+label{display:block;font-weight:bold;font-size:14px;margin:13px 0 7px}
+input{
+ width:100%;padding:13px;border:1px solid #cbd5e1;
+ border-radius:9px;font-size:16px;
 }
-.question {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 10px 0;
+button{
+ border:0;border-radius:9px;padding:12px;
+ font-weight:bold;font-size:14px;cursor:pointer;
 }
-.question strong { width: 65px; }
-.question select { margin: 0; }
-.hidden { display: none; }
-.note { color: #64748b; font-size: 13px; }
+.primary{background:#1d4ed8;color:white;width:100%;margin-top:14px}
+.secondary{background:#e2e8f0;color:#172033}
+.danger{background:#fee2e2;color:#b91c1c}
+.hidden{display:none!important}
+.status{text-align:center;color:#64748b;font-size:13px;margin:12px 0}
+.key-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}
+.key-item{background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #e2e8f0}
+.key-item strong{display:block;margin-bottom:8px}
+.options{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.options button{
+ background:white;color:#334155;border:1px solid #cbd5e1;padding:10px 2px;
+}
+.options button.selected{background:#1d4ed8;color:white;border-color:#1d4ed8}
+.top-info{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{background:#dbeafe;color:#1d4ed8;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.progress{height:8px;background:#e2e8f0;border-radius:20px;margin:14px 0;overflow:hidden}
+.progress-fill{height:100%;background:#2563eb;width:0%;transition:.2s}
+.question{
+ border:1px solid #e2e8f0;
+ border-radius:11px;
+ padding:12px;
+ margin:12px 0;
+}
+.question-title{font-weight:bold;margin-bottom:10px;font-size:15px}
+.answer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.answer-grid button{
+ background:#f1f5f9;color:#334155;
+ border:1px solid #cbd5e1;padding:13px 3px;font-size:16px;
+}
+.answer-grid button.selected{
+ background:#1d4ed8;color:white;border-color:#1d4ed8;
+}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.nav button{width:100%}
+.score{font-size:62px;font-weight:bold;color:#15803d;text-align:center;margin:15px}
+.result-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
+footer{text-align:center;color:#94a3b8;font-size:12px;padding:15px}
 </style>
 </head>
+
 <body>
+
+<header>
+ <div class="logo">✓</div>
+ <h1>MAIDI CHECK</h1>
+ <p>SMART ANSWER CHECKER</p>
+</header>
+
 <div class="container">
-<h1>MAIDI Scan</h1>
-<p style="text-align:center">Smart Exam Scanner untuk Guru</p>
-<section id="setup">
-<h3>Pengaturan Ujian</h3>
-<label>Nama Ujian</label>
-<input id="exam" placeholder="Contoh: Ujian Bahasa Arab">
-<label>Mata Pelajaran</label>
-<input id="subject" placeholder="Contoh: Bahasa Arab">
-<label>Jumlah Soal</label>
-<input id="total" type="number" min="1" max="100" value="15">
-<label>Nilai Maksimal</label>
-<input id="maximum" type="number" min="1" value="100">
-<button onclick="openKeys()">Mulai Pengaturan Kunci Jawaban</button>
+
+<section id="setup" class="card">
+ <h2>1. Pengaturan Kunci Jawaban</h2>
+
+ <label>Jumlah soal</label>
+ <input type="number" id="total" min="1" max="100" value="40">
+
+ <label>Nilai maksimal</label>
+ <input type="number" id="maxScore" min="1" max="100" value="100">
+
+ <button class="primary" onclick="makeKeys()">BUAT KUNCI JAWABAN</button>
+
+ <div id="keyArea" class="hidden">
+  <div id="keyGrid" class="key-grid"></div>
+  <button class="primary" onclick="saveKeys()">SIMPAN KUNCI JAWABAN</button>
+  <p id="keyStatus" class="status"></p>
+ </div>
 </section>
-<section id="keys" class="hidden">
-<h3>Masukkan Kunci Jawaban</h3>
-<p class="note">Pilih jawaban yang benar untuk setiap nomor.</p>
-<div id="questions"></div>
-<button onclick="saveKeys()">Simpan Kunci Jawaban</button>
+
+<section id="studentSection" class="card hidden">
+ <h2>2. Nama Siswa</h2>
+ <label>Masukkan nama siswa</label>
+ <input id="studentName" type="text" placeholder="Nama siswa">
+ <p id="keyInfo" class="status"></p>
+ <button class="primary" onclick="startCorrection()">MULAI KOREKSI</button>
 </section>
-<section id="result" class="hidden">
-<h3>Kunci Jawaban Berhasil Disimpan!</h3>
-<p id="summary"></p>
-<button onclick="editKeys()">Ubah Kunci Jawaban</button>
+
+<section id="correction" class="card hidden">
+ <div class="top-info">
+  <h2 style="margin:0">3. Koreksi Jawaban</h2>
+  <span class="pill" id="batchLabel">Soal 1–10</span>
+ </div>
+
+ <p id="currentName" class="status"></p>
+
+ <div class="progress"><div id="progressFill" class="progress-fill"></div></div>
+
+ <div id="progressText" class="status"></div>
+
+ <div id="questionList"></div>
+
+ <div class="nav">
+  <button id="backBatch" class="secondary" onclick="changeBatch(-1)">← SEBELUMNYA</button>
+  <button id="nextBatch" class="primary" onclick="changeBatch(1)">BERIKUTNYA →</button>
+ </div>
+
+ <button id="finishButton" class="primary hidden" onclick="finishCorrection()">
+  SELESAI & HITUNG NILAI
+ </button>
 </section>
+
+<section id="result" class="card hidden">
+ <h2>HASIL KOREKSI</h2>
+ <div id="resultName" class="status"></div>
+ <div id="finalScore" class="score">100</div>
+ <div class="status">NILAI AKHIR</div>
+
+ <div class="result-row"><span>Jumlah soal</span><strong id="rTotal"></strong></div>
+ <div class="result-row"><span>Jawaban benar</span><strong id="rCorrect"></strong></div>
+ <div class="result-row"><span>Jawaban salah</span><strong id="rWrong"></strong></div>
+ <div class="result-row"><span>Tidak dijawab</span><strong id="rBlank"></strong></div>
+
+ <button class="primary" onclick="nextStudent()">KOREKSI SISWA BERIKUTNYA</button>
+ <button class="secondary" style="width:100%;margin-top:10px" onclick="toggleDetails()">LIHAT RINCIAN JAWABAN</button>
+ <div id="details" class="hidden"></div>
+
+ <button class="secondary" style="width:100%;margin-top:15px" onclick="editKeys()">UBAH KUNCI JAWABAN</button>
+</section>
+
 </div>
-<script>
-let answerKey = [];
-function openKeys() {
 
-  const total = Number(document.getElementById("total").value);
-
-  if (!total || total < 1 || total > 100) {
-
-    alert("Jumlah soal harus antara 1 sampai 100.");
-
-    return;
-
-  }
-
-  const questions = document.getElementById("questions");
-
-  questions.innerHTML = "";
-
-  for (let i = 1; i <= total; i++) {
-
-    questions.innerHTML += `
-
-      <div class="question">
-
-        <strong>Nomor ${i}</strong>
-
-        <select id="answer${i}">
-
-          <option value="">Pilih jawaban</option>
-
-          <option value="A">A</option>
-
-          <option value="B">B</option>
-
-          <option value="C">C</option>
-
-          <option value="D">D</option>
-
-        </select>
-
-      </div>`;
-
-  }
-
-  document.getElementById("setup").classList.add("hidden");
-
-  document.getElementById("keys").classList.remove("hidden");
-
-}
-
-function saveKeys() {
-
-  const total = Number(document.getElementById("total").value);
-
-  answerKey = [];
-
-  for (let i = 1; i <= total; i++) {
-
-    const answer = document.getElementById("answer" + i).value;
-
-    if (!answer) {
-
-      alert("Kunci jawaban nomor " + i + " belum diisi.");
-
-      return;
-
-    }
-
-    answerKey.push(answer);
-
-  }
-
-  document.getElementById("keys").classList.add("hidden");
-
-  document.getElementById("result").classList.remove("hidden");
-
-  document.getElementById("summary").textContent =
-
-    document.getElementById("exam").value + " – " +
-
-    document.getElementById("subject").value +
-
-    " – " + total + " soal – Nilai maksimal " +
-
-    document.getElementById("maximum").value;
-
-}
-
-function editKeys() {
-
-  document.getElementById("result").classList.add("hidden");
-
-  document.getElementById("keys").classList.remove("hidden");
-
-}
-
-</script>
-<!-- FITUR KAMERA SCAN GURU -->
-<style>
-  #scan-camera {
-    margin: 20px 0;
-    padding: 15px;
-    border: 1px solid #ccc;
-    border-radius: 12px;
-    font-family: Arial, sans-serif;
-  }
-
-  #scan-camera video,
-  #scan-camera canvas {
-    width: 100%;
-    border-radius: 10px;
-    background: #222;
-    margin-top: 10px;
-  }
-
-  #scan-camera button {
-    padding: 12px;
-    margin: 5px 3px;
-    border: 0;
-    border-radius: 8px;
-    background: #1769aa;
-    color: white;
-    font-size: 15px;
-  }
-
-  #scan-camera p {
-    font-size: 14px;
-  }
-</style>
-
-<section id="scan-camera">
-  <h2>📷 SCAN GURU</h2>
-  <p>Arahkan kamera ke lembar jawaban siswa.</p>
-
-  <video id="scanVideo" autoplay playsinline></video>
-
-  <div>
-    <button id="startCamera">Buka Kamera</button>
-    <button id="takePhoto">Ambil Foto</button>
-    <button id="deletePhoto" style="background:#dc3545;">Hapus Foto</button>
-    <button id="stopCamera">Matikan Kamera</button>
-};
-  </div>
-
-  <p id="cameraStatus">Kamera belum dibuka.</p>
-
-  <canvas id="scanCanvas" hidden></canvas>
-  <img id="scanPhoto" style="width:100%;margin-top:10px;border-radius:10px;display:none;">
-</section>
+<footer>MAIDI CHECK © 2026<br>Smart Assessment for Teachers</footer>
 
 <script>
-(() => {
-  const video = document.getElementById("scanVideo");
-  const canvas = document.getElementById("scanCanvas");
-  const photo = document.getElementById("scanPhoto");
-  const status = document.getElementById("cameraStatus");
+let answerKey=[];
+let answers=[];
+let currentName="";
+let batch=0;
+let maximumScore=100;
 
-  let cameraStream = null;
+const $=id=>document.getElementById(id);
 
-  document.getElementById("startCamera").onclick = async () => {
-    try {
-      cameraStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: "environment" } },
-        audio: false
-      });
+function show(id){$(id).classList.remove("hidden")}
+function hide(id){$(id).classList.add("hidden")}
 
-      video.srcObject = cameraStream;
-      status.textContent = "Kamera berhasil dibuka.";
-    } catch (error) {
-      status.textContent =
-        "Kamera tidak bisa dibuka. Periksa izin kamera dan koneksi HTTPS.";
-    }
-  };
+function makeKeys(){
+ const n=Number($("total").value);
+ if(!Number.isInteger(n)||n<1||n>100){
+  alert("Jumlah soal harus 1 sampai 100");return;
+ }
 
-  document.getElementById("takePhoto").onclick = () => {
-    if (!cameraStream) {
-      status.textContent = "Buka kamera terlebih dahulu.";
-      return;
-    }
+ const old=answerKey.slice();
+ $("keyGrid").innerHTML="";
 
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
+ for(let i=0;i<n;i++){
+  const item=document.createElement("div");
+  item.className="key-item";
+  item.dataset.answer=old[i]||"";
 
-    canvas.getContext("2d").drawImage(
-      video, 0, 0, canvas.width, canvas.height
-    );
+  const title=document.createElement("strong");
+  title.textContent="Soal "+(i+1);
+  item.appendChild(title);
 
-    photo.src = canvas.toDataURL("image/png");
-    photo.style.display = "block";
-    status.textContent = "Foto lembar jawaban berhasil diambil.";
-  };
+  const grid=document.createElement("div");
+  grid.className="options";
 
-  document.getElementById("stopCamera").onclick = () => {
-    if (cameraStream) {
-      cameraStream.getTracks().forEach(track => track.stop());
-      cameraStream = null;
-      video.srcObject = null;
-      status.textContent = "Kamera dimatikan.";
-    }
-  };
-})();
-</script>
-<!-- AKHIR FITUR KAMERA -->
-  <!-- FITUR PEMBACAAN FOTO SCAN GURU -->
-<section id="fitur-pembaca" style="padding:16px; margin:16px 0; border:1px solid #ccc; border-radius:12px;">
-  <h3>PEMBACA JAWABAN SCAN GURU</h3>
-  <p>Foto soal yang diambil akan disiapkan untuk proses pembacaan jawaban.</p>
+  ["A","B","C","D"].forEach(a=>{
+   const btn=document.createElement("button");
+   btn.textContent=a;
+   if(item.dataset.answer===a)btn.classList.add("selected");
 
-  <button type="button" id="baca-jawaban"
-    style="padding:12px; border:0; border-radius:8px; background:#2563eb; color:white;">
-    Mulai Baca Jawaban
-  </button>
+   btn.onclick=()=>{
+    grid.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+    btn.classList.add("selected");
+    item.dataset.answer=a;
+   };
+   grid.appendChild(btn);
+  });
 
-  <p id="status-pembaca">Menunggu foto soal...</p>
-  <div id="hasil-pembacaan"></div>
-</section>
+  item.appendChild(grid);
+  $("keyGrid").appendChild(item);
+ }
 
-<script>
-document.getElementById("baca-jawaban").addEventListener("click", function () {
-  const foto = document.getElementById("preview-foto");
-  const status = document.getElementById("status-pembaca");
+ show("keyArea");
+ $("keyStatus").textContent="";
+}
 
-  if (!foto || !foto.src || foto.style.display === "none") {
-    status.textContent = "Silakan ambil foto soal terlebih dahulu.";
-    return;
+function saveKeys(){
+ const keys=Array.from($("keyGrid").children).map(x=>x.dataset.answer||"");
+ if(keys.some(x=>!x)){
+  alert("Lengkapi semua kunci jawaban dahulu");return;
+ }
+
+ const score=Number($("maxScore").value);
+ if(!Number.isFinite(score)||score<=0||score>100){
+  alert("Nilai maksimal harus 1 sampai 100");return;
+ }
+
+ answerKey=keys;
+ maximumScore=score;
+
+ try{
+  localStorage.setItem("maidi_check_keys",JSON.stringify(answerKey));
+  localStorage.setItem("maidi_check_score",String(maximumScore));
+ }catch(e){
+  alert("Penyimpanan browser tidak tersedia");return;
+ }
+
+ $("keyStatus").textContent="✓ Kunci jawaban berhasil disimpan";
+ $("keyInfo").textContent=answerKey.length+" soal | Nilai maksimal "+maximumScore;
+ show("studentSection");
+}
+
+function startCorrection(){
+ currentName=$("studentName").value.trim();
+ if(!currentName){alert("Masukkan nama siswa");return}
+ if(!answerKey.length){alert("Simpan kunci dahulu");return}
+
+ answers=Array(answerKey.length).fill("");
+ batch=0;
+
+ hide("setup");
+ hide("studentSection");
+ hide("result");
+ show("correction");
+
+ renderBatch();
+}
+
+function renderBatch(){
+ const start=batch*10;
+ const end=Math.min(start+10,answerKey.length);
+ const total=answerKey.length;
+
+ $("batchLabel").textContent="Soal "+(start+1)+"–"+end;
+ $("currentName").textContent="Nama siswa: "+currentName;
+ $("progressText").textContent="Kelompok "+(batch+1)+" dari "+Math.ceil(total/10);
+ $("progressFill").style.width=(answers.filter(Boolean).length/total*100)+"%";
+
+ $("questionList").innerHTML="";
+
+ for(let i=start;i<end;i++){
+  const box=document.createElement("div");
+  box.className="question";
+
+  const title=document.createElement("div");
+  title.className="question-title";
+  title.textContent=i+1+". Pilih jawaban siswa";
+  box.appendChild(title);
+
+  const grid=document.createElement("div");
+  grid.className="answer-grid";
+
+  ["A","B","C","D"].forEach(a=>{
+   const btn=document.createElement("button");
+   btn.textContent=a;
+
+   if(answers[i]===a)btn.classList.add("selected");
+
+   btn.onclick=()=>{
+    answers[i]=a;
+    grid.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+    btn.classList.add("selected");
+    updateProgress();
+   };
+
+   grid.appendChild(btn);
+  });
+
+  box.appendChild(grid);
+  $("questionList").appendChild(box);
+ }
+
+ $("backBatch").disabled=batch===0;
+ $("backBatch").style.opacity=batch===0?".4":"1";
+
+ const last=batch===Math.ceil(total/10)-1;
+ $("nextBatch").classList.toggle("hidden",last);
+ $("finishButton").classList.toggle("hidden",!last);
+}
+
+function updateProgress(){
+ $("progressFill").style.width=
+  (answers.filter(Boolean).length/answerKey.length*100)+"%";
+}
+
+function changeBatch(direction){
+ const next=batch+direction;
+ const max=Math.ceil(answerKey.length/10)-1;
+ if(next<0||next>max)return;
+ batch=next;
+ renderBatch();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function finishCorrection(){
+ const blank=answers.filter(x=>!x).length;
+ if(blank>0){
+  if(!confirm("Masih ada "+blank+" soal yang belum dijawab. Tetap hitung nilai?"))return;
+ }
+
+ let correct=0,wrong=0;
+ answerKey.forEach((key,i)=>{
+  if(!answers[i])return;
+  if(answers[i]===key)correct++;
+  else wrong++;
+ });
+
+ const score=Math.round(correct/answerKey.length*maximumScore*100)/100;
+
+ hide("correction");
+ show("result");
+
+ $("resultName").textContent="Nama siswa: "+currentName;
+ $("finalScore").textContent=score;
+ $("rTotal").textContent=answerKey.length;
+ $("rCorrect").textContent=correct;
+ $("rWrong").textContent=wrong;
+ $("rBlank").textContent=blank;
+ $("details").innerHTML="";
+ hide("details");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleDetails(){
+ const box=$("details");
+ if(!box.classList.contains("hidden")){
+  hide("details");return;
+ }
+
+ box.innerHTML="";
+ answerKey.forEach((key,i)=>{
+  const row=document.createElement("div");
+  row.className="result-row";
+
+  const left=document.createElement("span");
+  left.textContent="Soal "+(i+1);
+
+  const right=document.createElement("strong");
+  right.textContent="Kunci: "+key+" | Siswa: "+(answers[i]||"-");
+  right.style.color=answers[i]===key?"#15803d":"#dc2626";
+
+  row.append(left,right);
+  box.appendChild(row);
+ });
+ show("details");
+}
+
+function nextStudent(){
+ $("studentName").value="";
+ hide("result");
+ hide("correction");
+ show("studentSection");
+ $("studentName").focus();
+}
+
+function editKeys(){
+ hide("result");
+ hide("studentSection");
+ show("setup");
+ makeKeys();
+}
+
+window.addEventListener("load",()=>{
+ try{
+  const saved=localStorage.getItem("maidi_check_keys");
+  if(saved){
+   const parsed=JSON.parse(saved);
+   if(Array.isArray(parsed)&&parsed.length>=1&&parsed.length<=100&&
+      parsed.every(x=>["A","B","C","D"].includes(x))){
+    answerKey=parsed;
+    maximumScore=Number(localStorage.getItem("maidi_check_score"))||100;
+    $("total").value=answerKey.length;
+    $("maxScore").value=maximumScore;
+    makeKeys();
+    $("keyInfo").textContent=answerKey.length+" soal | Nilai maksimal "+maximumScore;
+    $("keyStatus").textContent="✓ Kunci jawaban tersimpan sebelumnya";
+    show("studentSection");
+   }
   }
-
-  status.textContent = "Foto terdeteksi. Siap untuk tahap analisis jawaban.";
+ }catch(e){
+  console.log("Belum ada kunci tersimpan");
+ }
 });
 </script>
-<!-- AKHIR FITUR PEMBACAAN FOTO -->
+
 </body>
 </html>
