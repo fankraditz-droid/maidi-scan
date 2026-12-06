@@ -2,419 +2,500 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172554">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MAIDI CHECK</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f1f5f9;
- color:#172033;
-}
-header{
- background:#172554;
- color:white;
- text-align:center;
- padding:25px 12px;
-}
-header h1{margin:0;font-size:28px;letter-spacing:1px}
-header p{font-size:11px;letter-spacing:2px;color:#cbd5e1}
-.logo{font-size:32px;margin-bottom:5px}
-.container{max-width:650px;margin:18px auto;padding:0 12px 35px}
-.card{
- background:white;
- border-radius:15px;
- padding:18px;
- margin-bottom:15px;
- box-shadow:0 3px 12px #0000000b;
-}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172033}
+header{background:#166534;color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:27px;letter-spacing:1px}
+header p{margin:7px 0 0;font-size:13px}
+main{max-width:650px;margin:20px auto;padding:0 13px 35px}
+.card{background:white;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
 h2{font-size:19px;margin:0 0 15px}
-label{display:block;font-weight:bold;font-size:14px;margin:13px 0 7px}
-input{
- width:100%;padding:13px;border:1px solid #cbd5e1;
- border-radius:9px;font-size:16px;
-}
-button{
- border:0;border-radius:9px;padding:12px;
- font-weight:bold;font-size:14px;cursor:pointer;
-}
-.primary{background:#1d4ed8;color:white;width:100%;margin-top:14px}
+h3{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+button{border:0;border-radius:9px;padding:12px 15px;font-size:14px;font-weight:bold;cursor:pointer}
+.primary{background:#15803d;color:white;width:100%;margin-top:14px}
 .secondary{background:#e2e8f0;color:#172033}
-.danger{background:#fee2e2;color:#b91c1c}
+.danger{background:#fee2e2;color:#991b1b}
+.small{font-size:12px;color:#64748b}
 .hidden{display:none!important}
-.status{text-align:center;color:#64748b;font-size:13px;margin:12px 0}
-.key-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}
-.key-item{background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #e2e8f0}
-.key-item strong{display:block;margin-bottom:8px}
-.options{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.options button{
- background:white;color:#334155;border:1px solid #cbd5e1;padding:10px 2px;
-}
-.options button.selected{background:#1d4ed8;color:white;border-color:#1d4ed8}
-.top-info{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.pill{background:#dbeafe;color:#1d4ed8;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.progress{height:8px;background:#e2e8f0;border-radius:20px;margin:14px 0;overflow:hidden}
-.progress-fill{height:100%;background:#2563eb;width:0%;transition:.2s}
-.question{
- border:1px solid #e2e8f0;
- border-radius:11px;
- padding:12px;
- margin:12px 0;
-}
-.question-title{font-weight:bold;margin-bottom:10px;font-size:15px}
-.answer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.answer-grid button{
- background:#f1f5f9;color:#334155;
- border:1px solid #cbd5e1;padding:13px 3px;font-size:16px;
-}
-.answer-grid button.selected{
- background:#1d4ed8;color:white;border-color:#1d4ed8;
-}
-.nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
-.nav button{width:100%}
-.score{font-size:62px;font-weight:bold;color:#15803d;text-align:center;margin:15px}
-.result-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
-footer{text-align:center;color:#94a3b8;font-size:12px;padding:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.keyrow,.answerrow{display:flex;align-items:center;gap:7px;margin:10px 0}
+.keyrow strong,.answerrow strong{width:55px;flex-shrink:0}
+.choice{flex:1;min-width:0;padding:11px 2px;background:#e2e8f0;color:#172033}
+.choice.selected{background:#15803d;color:white}
+.choice.xchoice{background:#fee2e2;color:#991b1b}
+.choice.xchoice.selected{background:#b91c1c;color:white}
+.question{border:1px solid #e2e8f0;border-radius:11px;padding:12px;margin:12px 0}
+.question.correct{border-color:#16a34a;background:#f0fdf4}
+.question.wrong{border-color:#ef4444;background:#fff7f7}
+.question small{color:#64748b}
+.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:#16a34a}
+.nav{display:flex;gap:9px;margin-top:15px}
+.nav button{flex:1}
+.resultscore{font-size:42px;font-weight:bold;color:#15803d;text-align:center;margin:12px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#f1f5f9;border-radius:10px;padding:12px 5px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:11px;color:#64748b}
+.historyitem{border:1px solid #e2e8f0;border-radius:10px;padding:13px;margin:9px 0;cursor:pointer}
+.historyitem:active{background:#f1f5f9}
+.badge{display:inline-block;background:#dcfce7;color:#166534;padding:5px 9px;border-radius:20px;font-size:12px}
+footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:20px}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">✓</div>
- <h1>MAIDI CHECK</h1>
- <p>SMART ANSWER CHECKER</p>
+<h1>MAIDI CHECK</h1>
+<p>Aplikasi Koreksi Jawaban Siswa</p>
 </header>
 
-<div class="container">
+<main>
 
-<section id="setup" class="card">
- <h2>1. Pengaturan Kunci Jawaban</h2>
+<!-- HALAMAN PENGATURAN -->
+<section id="setupPage" class="card">
+<h2>Pengaturan Pemeriksaan</h2>
 
- <label>Jumlah soal</label>
- <input type="number" id="total" min="1" max="100" value="40">
+<label>Mata Pelajaran</label>
+<input id="subject" placeholder="Contoh: Bahasa Arab">
 
- <label>Nilai maksimal</label>
- <input type="number" id="maxScore" min="1" max="100" value="100">
+<label>Kelas</label>
+<select id="className">
+<option value="">Pilih kelas</option>
+<option>Kelas 1</option>
+<option>Kelas 2</option>
+<option>Kelas 3</option>
+<option>Kelas 4</option>
+<option>Kelas 5</option>
+<option>Kelas 6</option>
+<option>Kelas 7</option>
+<option>Kelas 8</option>
+<option>Kelas 9</option>
+<option>Kelas 10</option>
+<option>Kelas 11</option>
+<option>Kelas 12</option>
+</select>
 
- <button class="primary" onclick="makeKeys()">BUAT KUNCI JAWABAN</button>
-
- <div id="keyArea" class="hidden">
-  <div id="keyGrid" class="key-grid"></div>
-  <button class="primary" onclick="saveKeys()">SIMPAN KUNCI JAWABAN</button>
-  <p id="keyStatus" class="status"></p>
- </div>
-</section>
-
-<section id="studentSection" class="card hidden">
- <h2>2. Nama Siswa</h2>
- <label>Masukkan nama siswa</label>
- <input id="studentName" type="text" placeholder="Nama siswa">
- <p id="keyInfo" class="status"></p>
- <button class="primary" onclick="startCorrection()">MULAI KOREKSI</button>
-</section>
-
-<section id="correction" class="card hidden">
- <div class="top-info">
-  <h2 style="margin:0">3. Koreksi Jawaban</h2>
-  <span class="pill" id="batchLabel">Soal 1–10</span>
- </div>
-
- <p id="currentName" class="status"></p>
-
- <div class="progress"><div id="progressFill" class="progress-fill"></div></div>
-
- <div id="progressText" class="status"></div>
-
- <div id="questionList"></div>
-
- <div class="nav">
-  <button id="backBatch" class="secondary" onclick="changeBatch(-1)">← SEBELUMNYA</button>
-  <button id="nextBatch" class="primary" onclick="changeBatch(1)">BERIKUTNYA →</button>
- </div>
-
- <button id="finishButton" class="primary hidden" onclick="finishCorrection()">
-  SELESAI & HITUNG NILAI
- </button>
-</section>
-
-<section id="result" class="card hidden">
- <h2>HASIL KOREKSI</h2>
- <div id="resultName" class="status"></div>
- <div id="finalScore" class="score">100</div>
- <div class="status">NILAI AKHIR</div>
-
- <div class="result-row"><span>Jumlah soal</span><strong id="rTotal"></strong></div>
- <div class="result-row"><span>Jawaban benar</span><strong id="rCorrect"></strong></div>
- <div class="result-row"><span>Jawaban salah</span><strong id="rWrong"></strong></div>
- <div class="result-row"><span>Tidak dijawab</span><strong id="rBlank"></strong></div>
-
- <button class="primary" onclick="nextStudent()">KOREKSI SISWA BERIKUTNYA</button>
- <button class="secondary" style="width:100%;margin-top:10px" onclick="toggleDetails()">LIHAT RINCIAN JAWABAN</button>
- <div id="details" class="hidden"></div>
-
- <button class="secondary" style="width:100%;margin-top:15px" onclick="editKeys()">UBAH KUNCI JAWABAN</button>
-</section>
-
+<div class="grid2">
+<div>
+<label>Jumlah soal</label>
+<input id="questionCount" type="number" min="1" max="100" value="30">
+</div>
+<div>
+<label>Nilai maksimal</label>
+<input id="maximumScore" type="number" min="1" value="100">
+</div>
 </div>
 
-<footer>MAIDI CHECK © 2026<br>Smart Assessment for Teachers</footer>
+<button class="primary" onclick="prepareKeys()">Buat / Muat Kunci Jawaban</button>
+<button class="secondary" style="width:100%;margin-top:10px" onclick="showHistory()">Riwayat Pemeriksaan</button>
+</section>
+
+<!-- HALAMAN KUNCI -->
+<section id="keyPage" class="hidden">
+<div class="card">
+<h2>Kunci Jawaban</h2>
+<p class="small" id="keyInfo"></p>
+<div id="keyList"></div>
+<button class="primary" onclick="saveKeys()">Simpan Kunci Jawaban</button>
+<button class="secondary" style="width:100%;margin-top:9px" onclick="goSetup()">Kembali</button>
+</div>
+</section>
+
+<!-- HALAMAN NAMA SISWA -->
+<section id="studentPage" class="card hidden">
+<h2>Data Siswa</h2>
+<p class="small" id="studentInfo"></p>
+<label>Nama Siswa</label>
+<input id="studentName" placeholder="Masukkan nama siswa">
+<button class="primary" onclick="startCorrection()">Mulai Koreksi</button>
+<button class="secondary" style="width:100%;margin-top:10px" onclick="showHistory()">Riwayat Pemeriksaan</button>
+<button class="secondary" style="width:100%;margin-top:10px" onclick="goSetup()">Pengaturan</button>
+</section>
+
+<!-- HALAMAN KOREKSI -->
+<section id="correctionPage" class="hidden">
+<div class="card">
+<h2 id="correctionTitle">Koreksi Jawaban</h2>
+<p class="small" id="correctionInfo"></p>
+<div class="progress"><div id="progressBar" style="width:0%"></div></div>
+<div id="answerList"></div>
+<div class="nav">
+<button class="secondary" id="previousBtn" onclick="previousBatch()">Sebelumnya</button>
+<button class="primary" id="nextBtn" onclick="nextBatch()" style="margin:0">Berikutnya</button>
+</div>
+</div>
+</section>
+
+<!-- HALAMAN HASIL -->
+<section id="resultPage" class="hidden">
+<div class="card">
+<h2>Hasil Pemeriksaan</h2>
+<p class="small" id="resultInfo"></p>
+<div class="resultscore" id="resultScore">0</div>
+<div class="statgrid">
+<div class="stat"><b id="correctCount">0</b><span>Benar</span></div>
+<div class="stat"><b id="wrongCount">0</b><span>Salah</span></div>
+<div class="stat"><b id="blankCount">0</b><span>Belum dijawab</span></div>
+</div>
+<button class="secondary" style="width:100%;margin-top:15px" onclick="toggleResultDetails()">Lihat Rincian Jawaban</button>
+<div id="resultDetails" class="hidden"></div>
+<button class="primary" onclick="nextStudent()">Koreksi Siswa Berikutnya</button>
+<button class="secondary" style="width:100%;margin-top:9px" onclick="showHistory()">Lihat Riwayat Siswa</button>
+<button class="secondary" style="width:100%;margin-top:9px" onclick="goSetup()">Kembali ke Pengaturan</button>
+</div>
+</section>
+
+<!-- HALAMAN RIWAYAT -->
+<section id="historyPage" class="hidden">
+<div class="card">
+<h2>Riwayat Pemeriksaan</h2>
+<p class="small">Pilih mata pelajaran dan kelas untuk melihat daftar siswa.</p>
+<div id="historyList"></div>
+<button class="secondary" style="width:100%;margin-top:12px" onclick="backFromHistory()">Kembali</button>
+</div>
+</section>
+
+<!-- DETAIL RIWAYAT -->
+<section id="detailPage" class="hidden">
+<div class="card">
+<h2>Detail Hasil Siswa</h2>
+<div id="historyDetail"></div>
+<button class="secondary" style="width:100%;margin-top:15px" onclick="showHistory()">Kembali ke Riwayat</button>
+</div>
+</section>
+
+<footer>MAIDI CHECK • Pemeriksaan Jawaban Siswa</footer>
+</main>
 
 <script>
+let currentExam=null;
 let answerKey=[];
-let answers=[];
+let studentAnswers=[];
 let currentName="";
-let batch=0;
-let maximumScore=100;
+let currentBatch=0;
+let lastResult=null;
+let previousPage="studentPage";
 
 const $=id=>document.getElementById(id);
 
-function show(id){$(id).classList.remove("hidden")}
-function hide(id){$(id).classList.add("hidden")}
+function getExams(){
+return JSON.parse(localStorage.getItem("maidiCheckExams")||"{}");
+}
+function saveExams(data){
+localStorage.setItem("maidiCheckExams",JSON.stringify(data));
+}
+function getHistory(){
+return JSON.parse(localStorage.getItem("maidiCheckHistory")||"[]");
+}
+function saveHistory(data){
+localStorage.setItem("maidiCheckHistory",JSON.stringify(data));
+}
 
-function makeKeys(){
- const n=Number($("total").value);
- if(!Number.isInteger(n)||n<1||n>100){
-  alert("Jumlah soal harus 1 sampai 100");return;
- }
+function hidePages(){
+["setupPage","keyPage","studentPage","correctionPage","resultPage","historyPage","detailPage"].forEach(id=>$(id).classList.add("hidden"));
+}
+function showPage(id){
+hidePages();
+$(id).classList.remove("hidden");
+window.scrollTo(0,0);
+}
+function goSetup(){
+showPage("setupPage");
+}
 
- const old=answerKey.slice();
- $("keyGrid").innerHTML="";
+function examId(subject,kelas){
+return subject.trim().toLowerCase()+"|"+kelas;
+}
 
- for(let i=0;i<n;i++){
-  const item=document.createElement("div");
-  item.className="key-item";
-  item.dataset.answer=old[i]||"";
+function prepareKeys(){
+let subject=$("subject").value.trim();
+let kelas=$("className").value;
+let count=Number($("questionCount").value);
+let maximum=Number($("maximumScore").value);
 
-  const title=document.createElement("strong");
-  title.textContent="Soal "+(i+1);
-  item.appendChild(title);
+if(!subject){alert("Isi mata pelajaran terlebih dahulu.");return}
+if(!kelas){alert("Pilih kelas terlebih dahulu.");return}
+if(!count||count<1||count>100){alert("Jumlah soal harus 1 sampai 100.");return}
+if(!maximum||maximum<1){alert("Isi nilai maksimal.");return}
 
-  const grid=document.createElement("div");
-  grid.className="options";
+let id=examId(subject,kelas);
+let exams=getExams();
+let saved=exams[id];
 
-  ["A","B","C","D"].forEach(a=>{
-   const btn=document.createElement("button");
-   btn.textContent=a;
-   if(item.dataset.answer===a)btn.classList.add("selected");
+currentExam={id,subject,kelas,count,maximum};
+if(saved){
+if(saved.count!==count){
+if(!confirm("Jumlah soal berbeda dari kunci tersimpan. Buat kunci baru?"))return;
+answerKey=Array(count).fill("");
+}else{
+answerKey=[...saved.answerKey];
+}
+}else{
+answerKey=Array(count).fill("");
+}
 
-   btn.onclick=()=>{
-    grid.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
-    btn.classList.add("selected");
-    item.dataset.answer=a;
-   };
-   grid.appendChild(btn);
-  });
+$("keyInfo").textContent=subject+" • "+kelas+" • "+count+" soal";
+renderKeys();
+showPage("keyPage");
+}
 
-  item.appendChild(grid);
-  $("keyGrid").appendChild(item);
- }
+function renderKeys(){
+$("keyList").innerHTML="";
+answerKey.forEach((value,index)=>{
+let row=document.createElement("div");
+row.className="keyrow";
+let label=document.createElement("strong");
+label.textContent="Soal "+(index+1);
+row.appendChild(label);
 
- show("keyArea");
- $("keyStatus").textContent="";
+["A","B","C","D"].forEach(letter=>{
+let btn=document.createElement("button");
+btn.className="choice"+(value===letter?" selected":"");
+btn.textContent=letter;
+btn.onclick=()=>{
+answerKey[index]=letter;
+renderKeys();
+};
+row.appendChild(btn);
+});
+$("keyList").appendChild(row);
+});
 }
 
 function saveKeys(){
- const keys=Array.from($("keyGrid").children).map(x=>x.dataset.answer||"");
- if(keys.some(x=>!x)){
-  alert("Lengkapi semua kunci jawaban dahulu");return;
- }
-
- const score=Number($("maxScore").value);
- if(!Number.isFinite(score)||score<=0||score>100){
-  alert("Nilai maksimal harus 1 sampai 100");return;
- }
-
- answerKey=keys;
- maximumScore=score;
-
- try{
-  localStorage.setItem("maidi_check_keys",JSON.stringify(answerKey));
-  localStorage.setItem("maidi_check_score",String(maximumScore));
- }catch(e){
-  alert("Penyimpanan browser tidak tersedia");return;
- }
-
- $("keyStatus").textContent="✓ Kunci jawaban berhasil disimpan";
- $("keyInfo").textContent=answerKey.length+" soal | Nilai maksimal "+maximumScore;
- show("studentSection");
+if(answerKey.some(x=>!["A","B","C","D"].includes(x))){
+alert("Lengkapi semua kunci jawaban terlebih dahulu.");
+return;
+}
+let exams=getExams();
+exams[currentExam.id]={
+subject:currentExam.subject,
+kelas:currentExam.kelas,
+count:currentExam.count,
+maximum:currentExam.maximum,
+answerKey:[...answerKey]
+};
+saveExams(exams);
+$("studentInfo").textContent=currentExam.subject+" • "+currentExam.kelas+" • "+currentExam.count+" soal";
+showPage("studentPage");
 }
 
 function startCorrection(){
- currentName=$("studentName").value.trim();
- if(!currentName){alert("Masukkan nama siswa");return}
- if(!answerKey.length){alert("Simpan kunci dahulu");return}
-
- answers=Array(answerKey.length).fill("");
- batch=0;
-
- hide("setup");
- hide("studentSection");
- hide("result");
- show("correction");
-
- renderBatch();
+currentName=$("studentName").value.trim();
+if(!currentName){alert("Masukkan nama siswa terlebih dahulu.");return}
+studentAnswers=Array(currentExam.count).fill("");
+currentBatch=0;
+renderAnswers();
+showPage("correctionPage");
 }
 
-function renderBatch(){
- const start=batch*10;
- const end=Math.min(start+10,answerKey.length);
- const total=answerKey.length;
+function renderAnswers(){
+let start=currentBatch*10;
+let end=Math.min(start+10,currentExam.count);
+$("correctionTitle").textContent="Koreksi Soal "+(start+1)+"–"+end;
+$("correctionInfo").textContent=currentName+" • "+currentExam.subject+" • "+currentExam.kelas;
+$("progressBar").style.width=(end/currentExam.count*100)+"%";
+$("answerList").innerHTML="";
 
- $("batchLabel").textContent="Soal "+(start+1)+"–"+end;
- $("currentName").textContent="Nama siswa: "+currentName;
- $("progressText").textContent="Kelompok "+(batch+1)+" dari "+Math.ceil(total/10);
- $("progressFill").style.width=(answers.filter(Boolean).length/total*100)+"%";
+for(let i=start;i<end;i++){
+let row=document.createElement("div");
+row.className="question";
+let title=document.createElement("strong");
+title.textContent="Nomor "+(i+1);
+row.appendChild(title);
 
- $("questionList").innerHTML="";
+let choices=document.createElement("div");
+choices.className="answerrow";
 
- for(let i=start;i<end;i++){
-  const box=document.createElement("div");
-  box.className="question";
-
-  const title=document.createElement("div");
-  title.className="question-title";
-  title.textContent=i+1+". Pilih jawaban siswa";
-  box.appendChild(title);
-
-  const grid=document.createElement("div");
-  grid.className="answer-grid";
-
-  ["A","B","C","D"].forEach(a=>{
-   const btn=document.createElement("button");
-   btn.textContent=a;
-
-   if(answers[i]===a)btn.classList.add("selected");
-
-   btn.onclick=()=>{
-    answers[i]=a;
-    grid.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
-    btn.classList.add("selected");
-    updateProgress();
-   };
-
-   grid.appendChild(btn);
-  });
-
-  box.appendChild(grid);
-  $("questionList").appendChild(box);
- }
-
- $("backBatch").disabled=batch===0;
- $("backBatch").style.opacity=batch===0?".4":"1";
-
- const last=batch===Math.ceil(total/10)-1;
- $("nextBatch").classList.toggle("hidden",last);
- $("finishButton").classList.toggle("hidden",!last);
+["A","B","C","D","X"].forEach(letter=>{
+let btn=document.createElement("button");
+btn.className="choice"+(letter==="X"?" xchoice":"")+
+(studentAnswers[i]===letter?" selected":"");
+btn.textContent=letter;
+btn.onclick=()=>{
+studentAnswers[i]=letter;
+renderAnswers();
+};
+choices.appendChild(btn);
+});
+row.appendChild(choices);
+$("answerList").appendChild(row);
 }
 
-function updateProgress(){
- $("progressFill").style.width=
-  (answers.filter(Boolean).length/answerKey.length*100)+"%";
+$("previousBtn").disabled=currentBatch===0;
+$("previousBtn").style.opacity=currentBatch===0?".4":"1";
+$("nextBtn").textContent=end>=currentExam.count?"Selesai":"Berikutnya";
 }
 
-function changeBatch(direction){
- const next=batch+direction;
- const max=Math.ceil(answerKey.length/10)-1;
- if(next<0||next>max)return;
- batch=next;
- renderBatch();
- window.scrollTo({top:0,behavior:"smooth"});
+function nextBatch(){
+let end=Math.min((currentBatch+1)*10,currentExam.count);
+if(end>=currentExam.count){
+if(studentAnswers.some(x=>!x)){
+if(!confirm("Masih ada soal yang belum dijawab. Selesaikan pemeriksaan?"))return;
+}
+finishCorrection();
+}else{
+currentBatch++;
+renderAnswers();
+window.scrollTo(0,0);
+}
+}
+function previousBatch(){
+if(currentBatch>0){
+currentBatch--;
+renderAnswers();
+window.scrollTo(0,0);
+}
+}
+
+function calculate(){
+let correct=0,wrong=0,blank=0;
+studentAnswers.forEach((answer,index)=>{
+if(answer===""){blank++}
+else if(answer===answerKey[index]){correct++}
+else{wrong++}
+});
+let score=Math.round((correct/currentExam.count*currentExam.maximum)*100)/100;
+return {correct,wrong,blank,score};
 }
 
 function finishCorrection(){
- const blank=answers.filter(x=>!x).length;
- if(blank>0){
-  if(!confirm("Masih ada "+blank+" soal yang belum dijawab. Tetap hitung nilai?"))return;
- }
+let result=calculate();
+lastResult={
+id:currentExam.id,
+subject:currentExam.subject,
+kelas:currentExam.kelas,
+name:currentName,
+date:new Date().toLocaleString("id-ID"),
+maximum:currentExam.maximum,
+count:currentExam.count,
+correct:result.correct,
+wrong:result.wrong,
+blank:result.blank,
+score:result.score,
+answers:[...studentAnswers],
+answerKey:[...answerKey]
+};
 
- let correct=0,wrong=0;
- answerKey.forEach((key,i)=>{
-  if(!answers[i])return;
-  if(answers[i]===key)correct++;
-  else wrong++;
- });
+let history=getHistory();
+history.unshift(lastResult);
+saveHistory(history);
 
- const score=Math.round(correct/answerKey.length*maximumScore*100)/100;
-
- hide("correction");
- show("result");
-
- $("resultName").textContent="Nama siswa: "+currentName;
- $("finalScore").textContent=score;
- $("rTotal").textContent=answerKey.length;
- $("rCorrect").textContent=correct;
- $("rWrong").textContent=wrong;
- $("rBlank").textContent=blank;
- $("details").innerHTML="";
- hide("details");
- window.scrollTo({top:0,behavior:"smooth"});
+$("resultInfo").textContent=currentName+" • "+currentExam.subject+" • "+currentExam.kelas;
+$("resultScore").textContent=result.score;
+$("correctCount").textContent=result.correct;
+$("wrongCount").textContent=result.wrong;
+$("blankCount").textContent=result.blank;
+$("resultDetails").classList.add("hidden");
+renderDetails(lastResult);
+showPage("resultPage");
 }
 
-function toggleDetails(){
- const box=$("details");
- if(!box.classList.contains("hidden")){
-  hide("details");return;
- }
-
- box.innerHTML="";
- answerKey.forEach((key,i)=>{
-  const row=document.createElement("div");
-  row.className="result-row";
-
-  const left=document.createElement("span");
-  left.textContent="Soal "+(i+1);
-
-  const right=document.createElement("strong");
-  right.textContent="Kunci: "+key+" | Siswa: "+(answers[i]||"-");
-  right.style.color=answers[i]===key?"#15803d":"#dc2626";
-
-  row.append(left,right);
-  box.appendChild(row);
- });
- show("details");
+function renderDetails(data){
+let html="";
+data.answers.forEach((answer,index)=>{
+let correct=data.answerKey[index];
+let status=answer===""?"Belum dijawab":answer===correct?"Benar":"Salah";
+let studentAnswer=answer||"Kosong";
+html+=`<div class="question ${answer===correct?"correct":answer===""?"":"wrong"}">
+<strong>Nomor ${index+1}</strong><br>
+<small>Jawaban siswa: <b>${studentAnswer}</b> • Kunci: <b>${correct}</b> • ${status}</small>
+</div>`;
+});
+$("resultDetails").innerHTML=html;
+}
+function toggleResultDetails(){
+$("resultDetails").classList.toggle("hidden");
 }
 
 function nextStudent(){
- $("studentName").value="";
- hide("result");
- hide("correction");
- show("studentSection");
- $("studentName").focus();
+$("studentName").value="";
+studentAnswers=[];
+currentName="";
+showPage("studentPage");
 }
 
-function editKeys(){
- hide("result");
- hide("studentSection");
- show("setup");
- makeKeys();
-}
+function showHistory(){
+previousPage=document.querySelector("#resultPage:not(.hidden)")?"resultPage":
+document.querySelector("#studentPage:not(.hidden)")?"studentPage":"setupPage";
 
-window.addEventListener("load",()=>{
- try{
-  const saved=localStorage.getItem("maidi_check_keys");
-  if(saved){
-   const parsed=JSON.parse(saved);
-   if(Array.isArray(parsed)&&parsed.length>=1&&parsed.length<=100&&
-      parsed.every(x=>["A","B","C","D"].includes(x))){
-    answerKey=parsed;
-    maximumScore=Number(localStorage.getItem("maidi_check_score"))||100;
-    $("total").value=answerKey.length;
-    $("maxScore").value=maximumScore;
-    makeKeys();
-    $("keyInfo").textContent=answerKey.length+" soal | Nilai maksimal "+maximumScore;
-    $("keyStatus").textContent="✓ Kunci jawaban tersimpan sebelumnya";
-    show("studentSection");
-   }
-  }
- }catch(e){
-  console.log("Belum ada kunci tersimpan");
- }
+let history=getHistory();
+let groups={};
+
+history.forEach((item,index)=>{
+let key=item.subject+"|"+item.kelas;
+if(!groups[key])groups[key]=[];
+groups[key].push({...item,historyIndex:index});
 });
-</script>
 
+let html="";
+let keys=Object.keys(groups);
+if(keys.length===0){
+html='<p class="small">Belum ada riwayat pemeriksaan.</p>';
+}else{
+keys.forEach(key=>{
+let items=groups[key];
+let first=items[0];
+html+=`<div class="card" style="padding:13px;margin:12px 0">
+<h3>${escapeHTML(first.subject)}</h3>
+<span class="badge">${escapeHTML(first.kelas)}</span>
+<p class="small">${items.length} siswa telah diperiksa</p>`;
+items.forEach(item=>{
+html+=`<div class="historyitem" onclick="openHistoryDetail(${item.historyIndex})">
+<strong>${escapeHTML(item.name)}</strong>
+<span style="float:right;color:#15803d;font-weight:bold">${item.score}</span>
+<p class="small">${escapeHTML(item.date)} • ${item.correct} benar • ${item.wrong} salah • ${item.blank} kosong</p>
+</div>`;
+});
+html+="</div>";
+});
+}
+$("historyList").innerHTML=html;
+showPage("historyPage");
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+}[char]));
+}
+
+function openHistoryDetail(index){
+let item=getHistory()[index];
+if(!item)return;
+let html=`
+<h3>${escapeHTML(item.name)}</h3>
+<p class="small">${escapeHTML(item.subject)} • ${escapeHTML(item.kelas)}</p>
+<p class="small">${escapeHTML(item.date)}</p>
+<div class="resultscore">${item.score}</div>
+<div class="statgrid">
+<div class="stat"><b>${item.correct}</b><span>Benar</span></div>
+<div class="stat"><b>${item.wrong}</b><span>Salah</span></div>
+<div class="stat"><b>${item.blank}</b><span>Kosong</span></div>
+</div>
+<h3 style="margin-top:20px">Rincian Jawaban</h3>`;
+item.answers.forEach((answer,index)=>{
+let correct=item.answerKey[index];
+let status=answer===""?"Belum dijawab":answer===correct?"Benar":"Salah";
+let cls=answer===correct?"correct":answer===""?"":"wrong";
+html+=`<div class="question ${cls}">
+<strong>Nomor ${index+1}</strong><br>
+<small>Jawaban siswa: <b>${answer||"Kosong"}</b> • Kunci: <b>${correct}</b> • ${status}</small>
+</div>`;
+});
+$("historyDetail").innerHTML=html;
+showPage("detailPage");
+}
+
+function backFromHistory(){
+showPage(previousPage||"setupPage");
+}
+</script>
 </body>
 </html>
